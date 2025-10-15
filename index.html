@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solmello ($SLM) — Stay Solid</title>
+  <meta name="description" content="Solmello ($SLM) — Stay Solid on Solana. Join the Telegram, follow on X, and buy on Moonshot.">
+  <meta property="og:title" content="Solmello ($SLM) — Stay Solid">
+  <meta property="og:description" content="Join the movement. Telegram • X • Moonshot">
+  <meta property="og:image" content="assets/solmello-bg.png">
+  <meta name="theme-color" content="#6ae4ff">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --glass-bg: rgba(10,16,26,0.55);
+      --glass-stroke: rgba(255,255,255,0.14);
+      --accent: #00ffd0;
+      --accent-2: #7a5cff;
+      --text: #e9f4ff;
+      --muted: #b6c7d9;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Outfit",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      line-height:1.6;
+      background:#020617;
+      overflow-x:hidden;
+    }
+    /* Fullscreen fixed background */
+    .bg{
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(60% 60% at 50% 20%, rgba(26,0,68,.35) 0%, rgba(2,6,23,0.2) 60%, rgba(2,6,23,1) 100%),
+        url('assets/solmello-bg.png') center top/cover no-repeat fixed;
+      z-index:-2;
+    }
+    .bg::after{
+      content:"";
+      position:absolute; inset:0;
+      background:linear-gradient(to bottom, rgba(2,6,23,0) 0%, rgba(2,6,23,.35) 40%, rgba(2,6,23,.85) 100%);
+      z-index:-1;
+    }
+
+    /* Sticky nav */
+    nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(130%) blur(10px);
+      background:linear-gradient(180deg, rgba(7,12,22,.65), rgba(7,12,22,.35));
+      border-bottom:1px solid var(--glass-stroke);
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:0 20px;}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
+    .brand{font-weight:800; letter-spacing:.5px; display:flex; align-items:center; gap:10px}
+    .brand-badge{width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); display:inline-block}
+    .nav a{color:var(--muted); text-decoration:none; margin-left:18px; font-weight:600}
+    .nav a:hover{color:var(--text)}
+
+    /* Sections */
+    section{padding:80px 0}
+    .hero{
+      padding:120px 0 80px;
+      text-align:center;
+    }
+    h1{
+      font-size: clamp(44px, 7vw, 84px);
+      line-height:1.05;
+      margin:0 0 14px 0;
+      letter-spacing: .5px;
+      text-shadow: 0 8px 40px rgba(0,0,0,.55);
+      background:linear-gradient(90deg, #a6ffff 0%, #6ae4ff 30%, #7a5cff 65%, #ff6ad5 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .subtitle{color:var(--muted); font-size:clamp(16px,2.2vw,20px)}
+    .cta-row{margin-top:28px; display:flex; justify-content:center; flex-wrap:wrap; gap:14px}
+    .btn{
+      display:inline-block; padding:14px 18px; border-radius:12px; text-decoration:none; font-weight:700;
+      border:1px solid var(--glass-stroke);
+      background:linear-gradient(180deg, rgba(14,22,36,.8), rgba(10,16,26,.6));
+      backdrop-filter:saturate(140%) blur(8px);
+      box-shadow:0 8px 30px rgba(0,0,0,.35);
+      color:var(--text);
+    }
+    .btn.primary{
+      border:0;
+      background:linear-gradient(90deg, var(--accent), var(--accent-2));
+      color:#0b0f19;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 12px 34px rgba(0,0,0,.45)}
+    .glass{
+      background:var(--glass-bg);
+      border:1px solid var(--glass-stroke);
+      border-radius:18px;
+      padding:24px;
+      box-shadow:0 10px 40px rgba(0,0,0,.4);
+    }
+    h2{font-size:clamp(28px,4.5vw,40px); margin:0 0 14px 0}
+    .grid{display:grid; gap:20px; grid-template-columns:repeat(12,1fr)}
+    .col-7{grid-column:span 7}
+    .col-5{grid-column:span 5}
+    @media(max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .col-7,.col-5{grid-column:span 12}
+    }
+    .foot{padding:40px 0 70px; color:#93a8c3; text-align:center; font-size:14px}
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid var(--glass-stroke); background:rgba(255,255,255,.04); color:var(--muted); font-weight:600; font-size:12px}
+    img.resp{max-width:100%; height:auto; display:block; border-radius:14px; border:1px solid var(--glass-stroke)}
+    .small{font-size:13px; color:#a8bbd1}
+    .kicker{letter-spacing:.12em; font-size:12px; text-transform:uppercase; color:#b8c9de; margin-bottom:12px}
+    /* Smooth scroll */
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <nav>
+    <div class="wrap nav-inner">
+      <div class="brand"><span class="brand-badge"></span> SOLMELLO</div>
+      <div class="nav">
+        <a href="#about">About</a>
+        <a href="#chart">Chart</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#links">Links</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="pill">Solana • Meme • Music • Vibes</div>
+      <h1>Stay Solid. Stay Mello.</h1>
+      <p class="subtitle">$SLM is the Solana vibe — be cool in the dips and glow in the rips.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://moonshot.com/2JezQkEfDzF2wExtySZtBg1LCya8bm8dPEYBGGX3moon?ref=ADJoht" target="_blank" rel="noopener">Buy on Moonshot</a>
+        <a class="btn" href="https://t.me/solmello111" target="_blank" rel="noopener">Join Telegram</a>
+        <a class="btn" href="https://x.com/solmello111?s=21" target="_blank" rel="noopener">Follow on X</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="wrap grid">
+        <div class="col-7">
+          <div class="glass">
+            <div class="kicker">About</div>
+            <h2>What is Solmello?</h2>
+            <p>Solmello ($SLM) is a clean, futuristic Solana meme brand built for motion — neon gradients, chrome vibes, and calm discipline. We keep our cool, stack our wins, and move with purpose.</p>
+            <p class="small">Background image is the official $MEL Solana Edition vibe — text and sections scroll over it so the art stays full-screen.</p>
+          </div>
+        </div>
+        <div class="col-5">
+          <div class="glass">
+            <div class="kicker">Quick Links</div>
+            <p><a class="btn" href="https://t.me/solmello111" target="_blank" rel="noopener">Telegram</a></p>
+            <p><a class="btn" href="https://x.com/solmello111?s=21" target="_blank" rel="noopener">X (Twitter)</a></p>
+            <p><a class="btn primary" href="https://moonshot.com/2JezQkEfDzF2wExtySZtBg1LCya8bm8dPEYBGGX3moon?ref=ADJoht" target="_blank" rel="noopener">Moonshot — Buy</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="chart">
+      <div class="wrap">
+        <div class="glass">
+          <div class="kicker">Live</div>
+          <h2>Price Snapshot</h2>
+          <img class="resp" src="assets/chart.png" alt="Solmello chart snapshot">
+          <p class="small">This is a static snapshot image. For a live chart, click “Buy on Moonshot.”</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="wrap">
+        <div class="glass">
+          <div class="kicker">Roadmap</div>
+          <h2>Simple &amp; Solid</h2>
+          <ul>
+            <li>Phase 1 — Launch visuals, website, TG &amp; X presence.</li>
+            <li>Phase 2 — Stickers, memes, and steady updates; collabs and AMAs.</li>
+            <li>Phase 3 — Listings push, merch and soundtrack drops.</li>
+            <li>Phase 4 — Keep it mello: iterate, polish, and grow.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="links">
+      <div class="wrap">
+        <div class="glass">
+          <div class="kicker">Links</div>
+          <h2>Official</h2>
+          <p>Telegram: <a href="https://t.me/solmello111" target="_blank" rel="noopener">t.me/solmello111</a></p>
+          <p>X (Twitter): <a href="https://x.com/solmello111?s=21" target="_blank" rel="noopener">x.com/solmello111</a></p>
+          <p>Moonshot: <a href="https://moonshot.com/2JezQkEfDzF2wExtySZtBg1LCya8bm8dPEYBGGX3moon?ref=ADJoht" target="_blank" rel="noopener">Buy $SLM on Moonshot</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    © 2025 Solmello • Stay Solid.
+  </footer>
+  <script>
+    document.querySelector('footer').innerHTML = `© ${new Date().getFullYear()} Solmello • Stay Solid.`;
+  </script>
+</body>
+</html>
